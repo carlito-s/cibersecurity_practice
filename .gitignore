@@ -1,0 +1,20 @@
+# Entorno virtual
+.venv/
+
+# Cache de Python
+__pycache__/
+*.py[oc]
+
+# Variables de entorno REALES — nunca al repositorio
+.env
+
+# Base de datos local (se genera al correr el proyecto)
+*.db
+
+# Reportes generados por Bandit/Pylint/pip-audit
+# El directorio reports/ sí se versiona, pero no su contenido
+reports/*.json
+reports/*.txt
+
+# VSCode
+.vscode/

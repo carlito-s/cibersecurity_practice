@@ -1,0 +1,29 @@
+[project]
+name = "cp-3"
+version = "0.1.0"
+description = "Práctica de ciberseguridad: Secure by Design, validación, dependencias y SAST"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "PyJWT>=2.10.0",
+    "bcrypt>=4.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pylint>=3.3.0",
+    "bandit>=1.8.0",
+    "pip-audit>=2.7.0",
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+]
+
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
