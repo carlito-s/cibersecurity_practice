@@ -1,4 +1,4 @@
-# Ejercicio 1 — Auditoría inicial y análisis de diseño
+# Auditoría inicial y análisis de diseño
 
 ## 1. Diagrama de componentes
 ```
