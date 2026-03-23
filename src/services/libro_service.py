@@ -35,10 +35,17 @@ def eliminar(libro_id: int) -> bool:
 
 def buscar_por_autor(autor: str):
     with get_connection() as conn:
-        query = f"SELECT id, titulo, autor, anio FROM libros WHERE autor = '{autor}'"
-        rows = conn.execute(query).fetchall()
+        rows = conn.execute(
+            "SELECT id, titulo, autor, anio FROM libros WHERE autor = ?",
+            (autor,),
+        ).fetchall()
         return [dict(r) for r in rows]
 
 
 def exportar_reporte(formato: str):
-    subprocess.run("echo Exportando reporte en formato " + formato, shell=True)
+    # CORREGIDO: lista de argumentos sin shell=True — imposible RCE
+    subprocess.run(
+        ["echo", "Exportando reporte en formato", formato],
+        shell=False,
+        check=True,
+    )
