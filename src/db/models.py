@@ -15,5 +15,3 @@ CREATE_USUARIOS = """
         rol           TEXT    NOT NULL DEFAULT 'lector'
     )
 """
-
-ADMIN_DEFAULT_PASSWORD = "admin1234"

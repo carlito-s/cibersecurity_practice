@@ -1,6 +1,7 @@
+import os
 import sqlite3
-from src.db.models import CREATE_LIBROS, CREATE_USUARIOS, ADMIN_DEFAULT_PASSWORD
 import bcrypt
+from src.db.models import CREATE_LIBROS, CREATE_USUARIOS
 
 DATABASE_PATH = "biblioteca.db"
 
@@ -24,13 +25,21 @@ def _crear_admin_si_no_existe(conn):
         "SELECT id FROM usuarios WHERE username = 'admin'"
     ).fetchone()
 
-    if not existe:
-        # Hasheamos la contraseña hardcodeada antes de guardarla
-        hashed = bcrypt.hashpw(
-            ADMIN_DEFAULT_PASSWORD.encode(), bcrypt.gensalt()
-        ).decode()
-        conn.execute(
-            "INSERT INTO usuarios (username, password_hash, rol) VALUES (?, ?, ?)",
-            ("admin", hashed, "admin"),
+    if existe:
+        return
+
+    password = os.environ.get("ADMIN_INITIAL_PASSWORD")
+    if not password:
+        print(
+            "WARNING: ADMIN_INITIAL_PASSWORD no definida. "
+            "Usuario admin no creado. Defínela en .env para crear el admin inicial."
         )
-        conn.commit()
+        return
+
+    hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+    conn.execute(
+        "INSERT INTO usuarios (username, password_hash, rol) VALUES (?, ?, ?)",
+        ("admin", hashed, "admin"),
+    )
+    conn.commit()
+    print("INFO: Usuario admin creado correctamente.")

@@ -5,7 +5,7 @@
 __pycache__/
 *.py[oc]
 
-# Variables de entorno REALES — nunca al repositorio
+# Variables de entorno REALES 
 .env
 
 # Base de datos local (se genera al correr el proyecto)
